@@ -17,7 +17,7 @@ permissions:
 jobs:
   notify-me:
     name: Notify ME
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     
     steps:
     - name: Push intial notifiation to SLACK
@@ -35,7 +35,7 @@ jobs:
 
   build-and-test:
     name: Build and Test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
   
     steps:
     - name: Checkout
@@ -80,7 +80,7 @@ jobs:
     
   final-notify:
     name: Success Notification
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: build-and-test
     
     steps:
@@ -102,7 +102,7 @@ jobs:
 
   deploy-error:
     name: Error while building and deploying
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: ${{ needs.build.result == 'failure' || needs.test.result == 'failure' }}
     
     steps:
@@ -122,7 +122,7 @@ jobs:
     
   sast-process:
     name: Static Analaysis of CODE
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
    
     steps:
     - name: Checkout
